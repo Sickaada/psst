@@ -137,8 +137,8 @@ struct SettingsView: View {
                 }
                 Divider()
                 HStack {
-                    Text("Message corner").frame(width: 110, alignment: .leading)
-                    Picker("Message corner", selection: $model.corner) { ForEach(Corner.allCases.filter { $0 != .random }) { Text($0.rawValue).tag($0) } }.labelsHidden()
+                    Text("Message position").frame(width: 110, alignment: .leading)
+                    Picker("Message position", selection: $model.corner) { ForEach(Corner.allCases) { Text($0 == .random ? "Random screen edge" : $0.rawValue).tag($0) } }.labelsHidden()
                 }
                 Text("Characters arrive from random points along the screen edges.").font(.caption).foregroundStyle(.secondary)
                 HStack {
@@ -147,6 +147,7 @@ struct SettingsView: View {
                     Text("\(Int(model.duration)) sec").monospacedDigit().frame(width: 48)
                 }
                 Text("Pauses while you hover over a notification.").font(.caption).foregroundStyle(.secondary)
+                Toggle("Say “open” to reply to a chat notification", isOn: $model.voiceOpen)
                 Toggle("Hide message text", isOn: $model.hideText)
                 VStack(alignment: .leading, spacing: 5) {
                     Toggle("Move the original banner out of view", isOn: $model.replace)

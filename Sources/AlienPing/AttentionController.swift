@@ -118,7 +118,7 @@ final class AttentionController: ObservableObject {
     func markAllRead() { model.overlay.removeReadNotifications(Set(inbox.entries.map(\.id)));inbox.markAllRead();queue.clear();live.removeAll();save() }
     func remove(_ id:UUID) { model.overlay.removeReadNotifications([id]);inbox.remove(id);queue.remove(id);live.removeValue(forKey:id);save() }
     func clear() { model.overlay.removeReadNotifications(Set(inbox.entries.map(\.id)));inbox.clear();queue.clear();live.removeAll();save() }
-    func open(_ entry:InboxEntry) {
+    func open(_ entry:InboxEntry, focusComposer: Bool = false) {
         let current = inbox.entries.first { $0.id == entry.id } ?? entry
         guard let url = current.chatURL,
               let app = NSWorkspace.shared.urlForApplication(withBundleIdentifier: current.source.bundleID) else {
@@ -126,10 +126,13 @@ final class AttentionController: ObservableObject {
             else { model.openSource(current.source) }
             return
         }
-        NSWorkspace.shared.open([url], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration()) { [weak self] _, error in
+        NSWorkspace.shared.open([url], withApplicationAt: app, configuration: NSWorkspace.OpenConfiguration()) { [weak self] app, error in
             DispatchQueue.main.async {
                 guard let self else { return }
-                if error == nil { self.markRead(current.id) }
+                if error == nil {
+                    self.markRead(current.id)
+                    if focusComposer, let app { ComposerFocus.afterOpening(current, in: app) }
+                }
                 else if let original = self.originalActions[current.id] { original() }
                 else { self.model.status = "Couldn’t open this chat in " + current.source.rawValue + "." }
             }

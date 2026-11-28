@@ -16,7 +16,9 @@ Actual app views rendered offscreen with illustrative messages. No desktop recor
 
 ![Portal, peekaboo, celebration and floating animations](docs/images/animations-2.gif)
 
-These GIFs show the bundled character frames. In the app, companions also travel from random points along your selected screen edges; the message stays readable in its corner. All eight styles and all four edges are enabled by default.
+These GIFs show the bundled character frames. In the app, companions also travel from random points along your selected screen edges; the message lands at a random point along a screen edge. Choose a fixed corner under **Psst Settings → Message position** if you prefer. All eight styles and all four edges are enabled by default.
+
+Enable **Say “open” to reply to a chat notification** in Psst Settings to use voice opening. When one linked banner shows **Say “open”**, say **open** to jump to the chat. Psst tries to focus its message box. Recognition runs on-device for up to seven seconds and requires Microphone and Speech Recognition access.
 
 ### A vine for pending notifications
 

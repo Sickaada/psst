@@ -312,3 +312,29 @@ do {
     XCTAssertEqual(index.destination(for: state.entries[0]), nil)
     XCTAssertEqual(state.restoreChatRoutes(from: index), 0)
 }
+
+do {
+    let bounds = CGRect(x: -1024, y: 32, width: 992, height: 728)
+    let size = CGSize(width: 452, height: 198)
+    var placement = BubblePlacement()
+    var previous = Set<String>()
+    for _ in 0..<100 {
+        let frame = placement.next(in: bounds, size: size, avoiding: [])!
+        XCTAssertEqual(bounds.contains(frame), true)
+        var edges = Set<String>()
+        if frame.minX == bounds.minX { edges.insert("left") }
+        if frame.maxX == bounds.maxX { edges.insert("right") }
+        if frame.minY == bounds.minY { edges.insert("bottom") }
+        if frame.maxY == bounds.maxY { edges.insert("top") }
+        XCTAssertEqual(edges.isEmpty, false)
+        if edges.count == 1 && previous.count == 1 { XCTAssertEqual(edges == previous, false) }
+        previous = edges
+    }
+    var occupied: [CGRect] = []
+    for _ in 0..<3 {
+        let frame = placement.next(in: bounds, size: size, avoiding: occupied)!
+        XCTAssertEqual(occupied.allSatisfy { frame.intersection($0).isEmpty }, true)
+        occupied.append(frame)
+    }
+    XCTAssertNil(placement.next(in: bounds, size: size, avoiding: [bounds]))
+}

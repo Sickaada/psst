@@ -49,6 +49,21 @@ final class Delegate: NSObject, NSApplicationDelegate {
         model.monitor.start()
         if CommandLine.arguments.contains("-mascotPreview") { showMascotStage() }
         else if !CommandLine.arguments.contains("--login-item") && !CommandLine.arguments.contains("--background") { showSettings() }
+        if let index = CommandLine.arguments.firstIndex(of: "--voice-test-chat"),
+           CommandLine.arguments.indices.contains(index + 1),
+           let chat = UUID(uuidString: CommandLine.arguments[index + 1]) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                var entry = self.model.attention.inbox.entries.first { $0.source == .codex && $0.chatID == chat }
+                    ?? InboxEntry(source: .codex, title: "Psst", body: "")
+                entry.chatID = chat
+                var ping = Ping(source: .codex, title: "Voice test", body: "Say “open” to return to this chat.")
+                ping.inboxIDs = [entry.id]
+                ping.preview = true
+                ping.voiceTestEntry = entry
+                ping.openNotification = { self.model.attention.open(entry, focusComposer: true) }
+                self.model.overlay.enqueue(ping)
+            }
+        }
         if CommandLine.arguments.contains("--preview-all") {
             DispatchQueue.main.asyncAfter(deadline:.now()+1) {
                 self.model.preview(.claude)

@@ -22,6 +22,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleShortVersionString</key><string>0.8.8</string>
 <key>CFBundleVersion</key><string>24</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>NSMicrophoneUsageDescription</key><string>Listen briefly for “open” while a linked chat notification is visible.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Recognize “open” on this Mac to open the chat that sent a notification.</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>

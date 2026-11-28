@@ -28,11 +28,18 @@ struct Ping {
     let body: String
     var inboxIDs:Set<UUID> = []
     var actionLabel:String? = nil
+    var voiceTestEntry: InboxEntry? = nil
     var preview = false
     var openNotification: (() -> Void)? = nil
 }
 final class Model: ObservableObject {
     @Published var enabled: Bool { didSet { UserDefaults.standard.set(enabled, forKey: "enabled") } }
+    @Published var voiceOpen = UserDefaults.standard.bool(forKey: "voiceOpen") {
+        didSet {
+            UserDefaults.standard.set(voiceOpen, forKey: "voiceOpen")
+            if !voiceOpen { overlay?.voice.stop() }
+        }
+    }
     @Published var corner: Corner { didSet { UserDefaults.standard.set(corner.rawValue, forKey: "corner") } }
     @Published var duration: Double { didSet { UserDefaults.standard.set(duration, forKey: "duration") } }
     @Published var replace: Bool { didSet { UserDefaults.standard.set(replace, forKey: "replace") } }
@@ -51,8 +58,8 @@ final class Model: ObservableObject {
     init() {
         let d = UserDefaults.standard
         enabled = d.object(forKey: "enabled") as? Bool ?? true
-        let savedCorner = Corner(rawValue: d.string(forKey: "corner") ?? "") ?? .topRight
-        corner = savedCorner == .random ? .topRight : savedCorner
+        let savedCorner = Corner(rawValue: d.string(forKey: "corner") ?? "") ?? .random
+        corner = savedCorner
         duration = d.object(forKey: "duration") as? Double ?? 7
         replace = d.bool(forKey: "replace")
         hideText = d.bool(forKey: "hideText")
