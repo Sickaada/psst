@@ -15,9 +15,9 @@ enum VineMotionPreview {
             defer { defaults.removePersistentDomain(forName:suite);try? FileManager.default.removeItem(at:temp) }
             let attention=AttentionController(model:model,directory:temp),state=VineState(defaults:defaults)
             attention.inbox.insert(InboxEntry(source:.codex,title:"Your update is ready",body:"A new notification arrives with a gentle fade."))
-            let view=VineView(attention:attention,model:model,state:state).frame(width:372,height:330).padding(20).background(Color(hex:"D7E2EB")).environment(\.vineReducedPreview,reduced)
+            let view=VineView(attention:attention,model:model,state:state).frame(width:424,height:330).padding(20).background(Color(hex:"D7E2EB")).environment(\.vineReducedPreview,reduced)
             let host=NSHostingView(rootView:view)
-            host.frame=NSRect(x:0,y:0,width:412,height:370)
+            host.frame=NSRect(x:0,y:0,width:464,height:370)
             let window=NSWindow(contentRect:host.frame,styleMask:[.borderless],backing:.buffered,defer:false);window.contentView=host
             let start=ProcessInfo.processInfo.systemUptime
             var measured:[Double]=[]

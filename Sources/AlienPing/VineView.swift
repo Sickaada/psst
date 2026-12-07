@@ -10,7 +10,7 @@ final class VineState: ObservableObject {
         let next = !visible(hasItems:hasItems,quiet:quiet)
         manuallyExpanded=next;expanded=next
     }
-    private let defaults:UserDefaults
+    let defaults:UserDefaults
     init(defaults:UserDefaults = .standard) {
         self.defaults=defaults
         enabled=defaults.object(forKey:"vineEnabled") as? Bool ?? true
@@ -73,11 +73,11 @@ struct VineView:View {
     private var isExpanded:Bool { state.visible(hasItems:!unread.isEmpty,quiet:attention.isQuiet) }
     var body:some View {
         Group {
-            if isExpanded { expanded }
+            if isExpanded { expanded.padding(.trailing,52) }
             else { collapsed }
         }
         .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
-        .overlay(alignment:.leading) { compactControl.vineTarget() }
+        .overlay(alignment:isExpanded ? .trailing : .leading) { compactControl.vineTarget() }
         .coordinateSpace(name:"vine")
         .onPreferenceChange(VineTargets.self,perform:targetsChanged)
         .font(.system(size:13)).foregroundStyle(ink)
@@ -184,7 +184,7 @@ struct VineView:View {
             state.toggle(hasItems:!unread.isEmpty,quiet:attention.isQuiet)
         } label:{
             VStack(spacing:5) {
-                Image(systemName:attention.isQuiet ? "moon":"chevron.\(isExpanded ? "left":"right")").font(.system(size:18,weight:.semibold))
+                Image(systemName:!isExpanded && attention.isQuiet ? "moon":"chevron.\(isExpanded ? "left":"right")").font(.system(size:18,weight:.semibold))
                 if !isExpanded && !unread.isEmpty { Text("\(shownCount)").font(.system(size:13,weight:.semibold)) }
                 if unread.isEmpty { Image(systemName:"leaf").font(.system(size:12)) }
             }.foregroundStyle(leafInk).frame(width:52,height:64)
@@ -192,7 +192,7 @@ struct VineView:View {
                 .shadow(color:.black.opacity(0.14),radius:8,y:3).contentShape(RoundedRectangle(cornerRadius:18))
         }.buttonStyle(.plain)
             .accessibilityLabel(isExpanded ? "Collapse notification vine" : "Expand notification vine")
-            .help(isExpanded ? "Collapse notifications" : "Open notifications")
+            .help(isExpanded ? "Collapse notifications" : "Click to open. Drag up or down to move.")
     }
 
 }

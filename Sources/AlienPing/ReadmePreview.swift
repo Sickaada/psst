@@ -31,9 +31,9 @@ enum ReadmePreview {
         attention.inbox.insert(InboxEntry(source:.codex,title:"Tests passed",body:"",date:Date().addingTimeInterval(-240)))
         attention.inbox.insert(InboxEntry(source:.claude,title:"Comparison complete",body:"Three options compared, with the key trade-offs highlighted.",date:Date().addingTimeInterval(-600)))
         attention.inbox.insert(InboxEntry(source:.codex,title:"Review ready",body:"The notification layout changes are ready for you to review.",date:Date().addingTimeInterval(-720)))
-        try save(VineView(attention:attention,model:model,state:state).frame(width:372,height:900).padding(22).background(Color(hex:"D7E2EB")),"vine.png")
+        try save(VineView(attention:attention,model:model,state:state).frame(width:424,height:900).padding(22).background(Color(hex:"D7E2EB")),"vine.png")
         try save(HStack(alignment:.top,spacing:24) {
-            VineView(attention:attention,model:model,state:state).frame(width:372,height:900)
+            VineView(attention:attention,model:model,state:state).frame(width:424,height:900)
             VStack(alignment:.leading,spacing:22) {
                 Text("Same messages. Same style.").font(.system(size:22,weight:.semibold)).padding(.leading,60)
                 PingView(ping:Ping(source:.claude,title:"Your research is ready",body:"The comparison and source notes are ready to review."),color:.orange,hideText:false,open:{},dismiss:{}).frame(width:400,height:170)
@@ -41,7 +41,7 @@ enum ReadmePreview {
                 Text("Illustrative messages · offscreen render").font(.system(size:12)).foregroundStyle(.secondary).padding(.leading,60)
             }.padding(.top,40)
         }.padding(24).background(Color(hex:"EAEFF5")),"matched-ui.png")
-        try save(VineView(attention:attention,model:model,state:state).frame(width:372,height:900).padding(22).background(Color(hex:"151A20")),"vine-dark.png",scheme:.dark)
+        try save(VineView(attention:attention,model:model,state:state).frame(width:424,height:900).padding(22).background(Color(hex:"151A20")),"vine-dark.png",scheme:.dark)
         state.expanded=false
         try save(VineView(attention:attention,model:model,state:state).frame(width:76,height:116).padding(22).background(Color(hex:"D7E2EB")),"vine-collapsed.png")
         try save(AttentionView(attention:attention,model:model).frame(width:640,height:680),"tray.png")
