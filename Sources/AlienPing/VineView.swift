@@ -52,6 +52,36 @@ struct VineStem:View {
         }.frame(width:52).allowsHitTesting(false).accessibilityHidden(true)
     }
 }
+private struct VineBackdrop: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = .sidebar
+        view.blendingMode = .behindWindow
+        view.state = .active
+        view.wantsLayer = true
+        view.layer?.cornerRadius = 18
+        view.layer?.masksToBounds = true
+        return view
+    }
+
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
+}
+
+private struct VineGlass: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius:18, style:.continuous)
+        let tint = Color(hex:scheme == .dark ? "26382F" : "E1EBD9")
+        ZStack {
+            if !reduceTransparency { VineBackdrop() }
+            shape.fill(tint.opacity(reduceTransparency ? 1 : 0.24))
+            shape.strokeBorder(Color.primary.opacity(0.10),lineWidth:1)
+        }.allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
 struct VineView:View {
     @ObservedObject var attention:AttentionController
     @ObservedObject var model:Model
@@ -73,7 +103,7 @@ struct VineView:View {
     private var isExpanded:Bool { state.visible(hasItems:!unread.isEmpty,quiet:attention.isQuiet) }
     var body:some View {
         Group {
-            if isExpanded { expanded.padding(.trailing,52) }
+            if isExpanded { expanded.background { VineGlass() }.padding(.trailing,52) }
             else { collapsed }
         }
         .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
